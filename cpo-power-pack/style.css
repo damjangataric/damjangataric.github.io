@@ -1,26 +1,45 @@
-/* Damjan Gataric's page, in the colours and fonts of the Sando Works brand v1.2.0 (dark theme).
+/* Damjan Gataric's page, in the colours and fonts of the Sando Works brand v1.2.0, in a light and a dark theme.
+   Light is the default. theme.js sets data-theme="dark" when the visitor's system or the visitor asks for it.
+   A .light section stays light in both.
    No Sando Works logo or ridge background here: the page is under Damjan's name. */
 @font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:swap}
 
 :root{
-  color-scheme:dark;
-  --background:#131313; --surface:#262522; --border:#4B453B;
-  --text:#F6EFDD; --muted:#8FA1B3; --accent:#D9A93C; --on-accent:#131313; --mark:#C4442B;
   --heading:Outfit,"Century Gothic","Avenir Next",Arial,sans-serif;
   --body:"Source Sans 3",Calibri,"Segoe UI",Arial,sans-serif;
   --gutter:24px;
+  --gold:#D9A93C;
 }
-.light{
-  --background:#F6EFDD; --border:#CDC2A8;
-  --text:#131313; --muted:#55677A; --accent:#B33C25;
+/* Gold is too light for text or thin lines on cream (1.9:1). There it is only a fill, under black text. */
+:root,.light{
+  color-scheme:light;
+  --background:#F6EFDD; --surface:#FCF9F1; --border:#CDC2A8;
+  --text:#131313; --muted:#55677A; --accent:#B33C25; --title:#131313;
+  --button:#131313; --on-button:#F6EFDD;
+  --hover:#D9A93C; --on-hover:#131313; --hover-line:#131313;
+  --answer:#131313; --answer-fill:#D9A93C;
+  --case:#131313; --case-line:#131313;
+  --step-1:#E9DFC8; --step-2:#CDC2A8; --step-3:#55677A; --step-4:#131313;
+  --on-step-1:#131313; --on-step-2:#131313; --on-step-3:#F6EFDD; --on-step-4:#F6EFDD;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --background:#131313; --surface:#262522; --border:#4B453B;
+  --text:#F6EFDD; --muted:#8FA1B3; --accent:#D9A93C; --title:#D9A93C;
+  --button:#D9A93C; --on-button:#131313;
+  --hover:#F6EFDD; --on-hover:#131313; --hover-line:#F6EFDD;
+  --answer:#D9A93C; --answer-fill:transparent;
+  --case:transparent; --case-line:#D9A93C;
+  --step-1:#4B453B; --step-2:#675F50; --step-3:#55677A; --step-4:#F6EFDD;
+  --on-step-1:#F6EFDD; --on-step-2:#F6EFDD; --on-step-3:#F6EFDD; --on-step-4:#131313;
 }
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:74px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--background);color:var(--text);font:400 17px/1.5 var(--body)}
 .light{background:var(--background);color:var(--text)}
-.wrap{max-width:1248px;margin:0 auto;padding:0 var(--gutter)}
+.wrap{max-width:calc(1200px + 2*var(--gutter));margin:0 auto;padding:0 var(--gutter)}
 h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
 h1,h2,h3{font-family:var(--heading);font-weight:400;text-wrap:balance}
 h1{font-size:52px;line-height:1.1}
@@ -33,60 +52,72 @@ a:hover{text-decoration-thickness:2px}
 p,li,dd{text-wrap:pretty}
 .lead{max-width:640px;margin-top:16px;font-size:20px}
 .muted{color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
-.links a{padding:8px 0}
-.shot{border-radius:8px;overflow:hidden;background:#F7FAFC}
+.shot{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#F7FAFC}
 .shot img{width:100%}
 a.shot{display:block}
 
 /* First screen */
-.top{overflow:hidden;border-bottom:1px solid var(--border)}
+.stick{position:sticky;top:0;z-index:2;background:var(--background)}
+.names{display:grid}
+.names a{grid-area:1/1;transition:opacity .16s,visibility .16s}
+.stick:not(.scrolled) .names a+a,.stick.scrolled .names a:first-child{opacity:0;visibility:hidden}
+.top{padding-top:24px;overflow:hidden;border-bottom:1px solid var(--border)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;padding-bottom:24px}
-.bar .name{color:var(--accent);font:500 24px/1.3 var(--heading);text-decoration:none;padding:8px 0}
-.bar nav{display:flex;gap:32px}
+.stick .bar{padding-top:12px;padding-bottom:12px}
+.bar .name{color:var(--title);font:500 24px/1.3 var(--heading);text-decoration:none;padding:8px 0}
+.bar nav{display:flex;gap:32px;margin-left:auto}
+.switch{flex:none;display:grid;grid-template-columns:1fr 1fr;width:64px;height:32px;padding:3px;border:1px solid var(--muted);border-radius:16px;background:none;color:var(--text);cursor:pointer;position:relative}
+.switch[hidden]{display:none}
+.switch::before{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:12px;background:var(--gold);transition:transform .16s}
+[data-theme="dark"] .switch::before{transform:translateX(32px)}
+.switch svg{position:relative;width:16px;height:16px;margin:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.switch svg+svg{justify-self:end}
+:root:not([data-theme="dark"]) .switch svg:first-child,[data-theme="dark"] .switch svg+svg{color:#131313}
 .bar nav a{color:var(--text);text-decoration:none;padding:12px 0}
 .bar nav a:hover{text-decoration:underline}
 .hero{padding-top:32px;padding-bottom:48px}
-.hero h1{color:var(--accent);font-size:clamp(56px,12.6vw,158px);line-height:1;letter-spacing:-.03em;margin-left:-.05em;white-space:nowrap}
+.hero h1{color:var(--title);font-size:clamp(56px,12.6vw,158px);line-height:1;letter-spacing:-.03em;margin-left:-.05em;white-space:nowrap}
 .intro{display:grid;grid-template-columns:5fr 6fr;gap:48px;margin:40px 0 48px}
 .tagline{font:400 42px/1.15 var(--heading);text-wrap:balance}
 .intro .lead{margin-top:4px}
 .buttons{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
-.button{display:inline-block;padding:12px 24px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);text-decoration:none;font-weight:600}
-.button.main{background:var(--accent);color:var(--on-accent)}
-.button:hover{background:var(--text);border-color:var(--text);color:var(--background)}
+.button{display:inline-block;padding:12px 24px;border:1px solid var(--button);border-radius:4px;color:var(--button);text-decoration:none;font-weight:600}
+.button.main{background:var(--button);color:var(--on-button)}
+.button:hover{background:var(--hover);border-color:var(--hover-line);color:var(--on-hover)}
 .byline{margin-top:24px}
 
 /* The pack: five cells in one case, with the contact on the end */
-.pack{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;padding:8px;margin-right:16px;border:2px solid var(--accent);border-radius:8px}
-.pack::after{content:"";position:absolute;left:100%;top:50%;width:12px;height:72px;margin:-36px 0 0 2px;background:var(--accent);border-radius:0 4px 4px 0}
-.pack a{display:flex;flex-direction:column;height:200px;padding:16px;border-radius:4px;background:var(--accent);color:var(--on-accent);text-decoration:none;transition:background-color .16s}
-.pack li:last-child a,.pack a:hover{background:var(--text)}
-.pack li:last-child a:hover{background:var(--accent)}
+.pack{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;padding:8px;margin-right:16px;border:2px solid var(--case-line);border-radius:8px;background:var(--case)}
+.pack::after{content:"";position:absolute;left:100%;top:50%;width:12px;height:72px;margin:-36px 0 0 2px;background:var(--case-line);border-radius:0 4px 4px 0}
+.pack a{display:flex;flex-direction:column;height:200px;padding:16px;border-radius:4px;background:var(--gold);color:#131313;text-decoration:none;transition:background-color .16s}
+.pack li:last-child a,.pack a:hover{background:#F6EFDD}
+.pack li:last-child a:hover{background:var(--gold)}
 .pack b{font:400 42px/1.1 var(--heading)}
 .pack span{margin-top:8px;line-height:1.35}
 .pack i{margin-top:auto;font-style:normal;font-size:15px}
 /* The same pack, small, to show which skill a section is about */
-.cells{display:flex;gap:3px;width:76px;margin-bottom:20px;padding:3px;border:1px solid var(--accent);border-radius:4px;position:relative}
-.cells::after{content:"";position:absolute;left:100%;top:50%;width:3px;height:10px;margin:-5px 0 0 1px;background:var(--accent)}
-.cells i{flex:1;height:18px;border-radius:1px;background:var(--border)}
-.cells .on{background:var(--accent)}
+.cells{display:flex;gap:3px;width:76px;margin-bottom:20px;padding:3px;border:1px solid var(--case-line);border-radius:4px;background:var(--case);position:relative}
+.cells::after{content:"";position:absolute;left:100%;top:50%;width:3px;height:10px;margin:-5px 0 0 1px;background:var(--case-line)}
+.cells i{flex:1;height:18px;border-radius:1px;background:#4B453B}
+.cells .on{background:var(--gold)}
 
 /* Four questions */
 .questions{padding-top:96px;padding-bottom:48px}
+.question .buttons{margin-top:24px}
 .question{display:grid;grid-template-columns:4fr 7fr;gap:64px;align-items:center;padding-top:64px;padding-bottom:64px}
 .question+.question{border-top:1px solid var(--border)}
-.answer{margin:16px 0;color:var(--accent);font:500 27px/1.3 var(--heading)}
+.answer{margin:16px 0;color:var(--answer);font:500 27px/1.3 var(--heading)}
+.answer span{padding:2px 8px;margin-left:-8px;background:var(--answer-fill);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 
 /* What every page has */
 .proof{padding:96px 0;background:var(--surface)}
 .ladder figcaption{font:500 22px/1.3 var(--heading);margin-bottom:16px}
 .ladder ol{list-style:none;display:grid;gap:8px}
-.ladder li{width:calc(40% + 12% * var(--n));padding:12px 16px;border-radius:4px;background:#55677A;line-height:1.35}
-.ladder li:nth-child(1){background:#4B453B}
-.ladder li:nth-child(2){background:#675F50}
-.ladder li:nth-child(4){background:var(--text);color:var(--on-accent)}
-.ladder li:nth-child(5){background:var(--accent);color:var(--on-accent)}
+.ladder li{width:calc(40% + 12% * var(--n));padding:12px 16px;border-radius:4px;background:var(--step-3);color:var(--on-step-3);line-height:1.35}
+.ladder li:nth-child(1){background:var(--step-1);color:var(--on-step-1)}
+.ladder li:nth-child(2){background:var(--step-2);color:var(--on-step-2)}
+.ladder li:nth-child(4){background:var(--step-4);color:var(--on-step-4)}
+.ladder li:nth-child(5){background:var(--gold);color:#131313}
 .ladder b{display:block;font:500 20px/1.3 var(--heading)}
 .proof .wrap{display:grid;grid-template-columns:6fr 5fr;gap:64px;align-items:center}
 .proof dl{margin-top:32px}
@@ -100,8 +131,11 @@ a.shot{display:block}
 
 /* Get the skills */
 .get{padding:0 0 96px}
+:root:not([data-theme="dark"]) .get{padding-top:96px;background:var(--surface)}
 .get .wrap{display:grid;grid-template-columns:4fr 7fr;gap:64px}
-.steps{margin-top:32px;padding-left:24px}
+.new{margin-top:32px}
+#single{scroll-margin-top:32px}
+.steps{margin-top:16px;padding-left:24px}
 .steps li{margin-bottom:16px;padding-left:8px}
 .steps li::marker{color:var(--accent);font-family:var(--heading)}
 .get h3+p{margin:12px 0 24px}
@@ -116,10 +150,16 @@ a.shot{display:block}
 /* Who made it */
 .maker{padding:96px 0}
 .maker .wrap{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
-.maker .button{--accent:#131313;--on-accent:#F6EFDD}
-.maker .button:hover{background:#D9A93C;border-color:#131313;color:#131313}
 .end{padding-top:48px;padding-bottom:48px;font-size:14px;color:var(--muted)}
 
+/* Room at the sides, on both pages: 24px on phones, 48px on tablets and in small windows, 72 to 144px above. */
+@media(min-width:601px){
+  :root{--gutter:48px}
+  .hero h1{font-size:min(158px,calc((100vw - 2*var(--gutter))/7.2))}
+}
+@media(min-width:1025px){:root{--gutter:clamp(72px,calc(17.3vw - 105px),144px)}}
+@media(min-width:901px) and (max-width:1199px){.question .buttons,.get .buttons{gap:8px} .question .button,.get .button{padding-left:16px;padding-right:16px}}
+@media(max-width:800px){.stick nav a{white-space:nowrap} .stick nav a:not(:last-child){display:none}}
 @media(max-width:900px){
   h1{font-size:42px} h2{font-size:33px} h3{font-size:27px}
   .intro,.question,.proof .wrap,.get .wrap,.maker .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -135,14 +175,20 @@ a.shot{display:block}
   .questions{padding-top:64px;padding-bottom:16px}
   .question{padding-top:48px;padding-bottom:48px}
   .proof,.own,.maker{padding:64px 0}
-  .get{padding:0 0 64px}
+  .get,:root:not([data-theme="dark"]) .get{padding-bottom:64px}
+  :root:not([data-theme="dark"]) .get{padding-top:64px}
   .proof figure{order:2}
   .answer{font-size:22px;margin:8px 0}
 }
 @media(max-width:600px){
   .hero h1{white-space:normal;font-size:17vw;line-height:.95}
   .bar nav a:not(:last-child){display:none}
+  html{scroll-padding-top:66px}
+  .bar{gap:16px} .bar .name{font-size:20px} .bar .name,.bar nav a{white-space:nowrap}
+  .stick nav a{padding:8px 0}
   .ladder li{width:calc(50% + 10% * var(--n))}
   .skills li{grid-template-columns:1fr}
 }
+@media(max-width:400px){.switch{width:56px}[data-theme="dark"] .switch::before{transform:translateX(24px)}.switch svg{margin:4px 3px}}
+@media(max-width:429px){.stick .bar nav{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
