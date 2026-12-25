@@ -1,0 +1,57 @@
+/* The main page. It uses the pack page's style.css and adds only what is different here. */
+.opening{background:var(--background)}
+.opening .bar .mono{color:var(--text);font:500 24px/1.3 var(--heading)}
+.opening .button{--accent:#131313;--on-accent:#F6EFDD}
+.opening .button:hover{background:#D9A93C;border-color:#131313;color:#131313}
+
+.first{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;padding-top:8px;padding-bottom:64px}
+.first img{justify-self:end;width:100%;max-width:480px}
+.first h1{font-size:clamp(56px,8.6vw,112px);line-height:.95;letter-spacing:-.03em;margin-left:-.04em;text-wrap:initial}
+.claim{max-width:560px;margin-top:32px;font:400 33px/1.2 var(--heading);text-wrap:balance}
+
+.career{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:start;padding-top:64px;padding-bottom:64px}
+.career p{margin-top:16px;font-size:20px}
+.career ol{list-style:none;border-top:1px solid var(--border)}
+.career li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--border)}
+.career li span{color:var(--muted);line-height:26px}
+.career li b{display:block;font:500 20px/26px var(--heading)}
+
+.about{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center;padding-top:64px;padding-bottom:96px}
+.about h2{margin-bottom:16px}
+.about p{max-width:640px;margin-top:16px;font-size:20px}
+
+.packs{padding-top:96px;padding-bottom:96px}
+.kind{color:var(--muted)}
+.packs h2{font-size:clamp(44px,8vw,96px);line-height:1;letter-spacing:-.03em;margin:8px 0 0 -.04em}
+.packs h2 a{text-decoration:none}
+.packline{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px;margin:0 16px 40px 0}
+.packs .pack a{height:152px}
+
+.all{display:grid;grid-template-columns:4fr 7fr;gap:64px;padding-bottom:96px}
+.end{border-top:1px solid var(--border)}
+
+@media(max-width:900px){
+  .first,.all{grid-template-columns:minmax(0,1fr);gap:32px}
+  .first{padding-top:0;padding-bottom:48px}
+  .first img{max-width:360px;justify-self:center}
+  .claim{margin-top:20px;font-size:27px}
+  .career{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:16px;padding-bottom:48px}
+  .about{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:16px;padding-bottom:64px}
+  .about img{max-width:420px;width:100%;margin:0 auto}
+  .packs,.all{padding-bottom:64px}
+  .packs{padding-top:64px}
+  .packs .pack a{height:auto}
+  .packline{margin-right:0;margin-bottom:48px}
+}
+@media(max-width:600px){
+  .career li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .first h1{font-size:18vw}
+  .opening .bar nav{gap:20px}
+  .opening .bar nav a:not(:last-child){display:inline}
+}
+
+/* Portrait on the left, in line with the career list below. Phones keep the name first. */
+@media(min-width:901px){
+  .portrait-left,.portrait-left+.career{grid-template-columns:5fr 7fr;gap:80px}
+  .portrait-left img{order:-1;justify-self:start}
+}
