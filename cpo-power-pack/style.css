@@ -104,6 +104,7 @@ a.shot{display:block}
 .steps{margin-top:32px;padding-left:24px}
 .steps li{margin-bottom:16px;padding-left:8px}
 .steps li::marker{color:var(--accent);font-family:var(--heading)}
+.get h3+p{margin:12px 0 24px}
 .skills{list-style:none}
 .skills li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding:16px 0;border-top:1px solid var(--border)}
 .skills li:last-child{border-bottom:1px solid var(--border)}

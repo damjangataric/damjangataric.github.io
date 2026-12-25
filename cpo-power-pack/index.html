@@ -29,7 +29,7 @@
     <nav aria-label="Page">
       <a href="#questions">The questions</a>
       <a href="#maker">About Damjan</a>
-      <a href="#get">Get the skills</a>
+      <a href="#get">Get the pack</a>
     </nav>
   </div>
   <div class="wrap hero">
@@ -39,7 +39,7 @@
       <div>
         <p class="lead">Five free Claude skills for product decisions you have to defend. You bring the question and what you know. You get one page with an answer, the evidence behind it and what would change it.</p>
         <div class="buttons">
-          <a class="button main" href="#get">Get the skills</a>
+          <a class="button main" href="#get">Get the pack</a>
           <a class="button" href="https://damjangataric.github.io/build-or-not/">Open a sample decision</a>
         </div>
       </div>
@@ -146,15 +146,18 @@
 <section class="get" id="get">
   <div class="wrap">
     <div>
-      <h2>Get the skills</h2>
-      <p class="lead">A skill is a set of instructions you add to Claude once. After that, you ask in your own words.</p>
+      <h2>Get the pack</h2>
+      <p class="lead">All five skills in one file. You add it to Claude once. After that, you ask in your own words.</p>
+      <div class="buttons"><a class="button main" href="cpo-power-pack-v0.1.0.zip" download data-goatcounter-click="download-cpo-power-pack">Download the pack</a><a class="button" href="https://github.com/damjangataric/cpo-power-pack">GitHub</a></div>
       <ol class="steps">
-        <li>Download the skill for the question you have now. Each one works on its own.</li>
-        <li>Upload it in Claude. Anthropic explains <a href="https://support.claude.com/en/articles/12512180-use-skills">where to find the upload</a>. If it asks for a ZIP file, change the ending of the download from .skill to .zip.</li>
-        <li>Ask, for example: "Should we build single sign-on for our enterprise customers?"</li>
+        <li>Download the file and keep it as a ZIP. If Safari unpacks it, compress the folder again.</li>
+        <li>In Claude, open Customize, then Plugins, Add and Upload plugin. Choose the file.</li>
+        <li>Start a new chat and ask, for example: "Should we build single sign-on for our enterprise customers?"</li>
       </ol>
     </div>
     <div>
+      <h3>Or only one skill</h3>
+      <p class="muted">Each one works on its own. Upload it as a skill, as <a href="https://support.claude.com/en/articles/12512180-use-skills">Anthropic explains</a>. If Claude asks for a ZIP file, change the ending from .skill to .zip. Remove single skills before you add the pack, or Claude has them twice.</p>
       <ul class="skills">
         <li><div><b>build-or-not</b>Whether to build a feature, an epic or a product</div><span><a href="https://github.com/damjangataric/build-or-not/releases/latest/download/build-or-not.skill" aria-label="Download build-or-not">Download</a><a href="https://github.com/damjangataric/build-or-not" aria-label="build-or-not on GitHub">GitHub</a></span></li>
         <li><div><b>fund-or-not</b>Where people and money go across products</div><span><a href="https://github.com/damjangataric/fund-or-not/releases/latest/download/fund-or-not.skill" aria-label="Download fund-or-not">Download</a><a href="https://github.com/damjangataric/fund-or-not" aria-label="fund-or-not on GitHub">GitHub</a></span></li>
@@ -162,7 +165,7 @@
         <li><div><b>worked-or-not</b>Whether a launch delivered what was promised</div><span><a href="https://github.com/damjangataric/worked-or-not/releases/latest/download/worked-or-not.skill" aria-label="Download worked-or-not">Download</a><a href="https://github.com/damjangataric/worked-or-not" aria-label="worked-or-not on GitHub">GitHub</a></span></li>
         <li><div><b>brand-system</b>Your brand, in a form Claude can use</div><span><a href="https://github.com/damjangataric/brand-system/releases/latest/download/brand-system.skill" aria-label="Download brand-system">Download</a><a href="https://github.com/damjangataric/brand-system" aria-label="brand-system on GitHub">GitHub</a></span></li>
       </ul>
-      <p class="note muted">The skills are free, with open source code under the MIT licence. They work on every Claude plan with code execution turned on. On a Team or Enterprise plan, an admin may have to allow skills first. For Claude Code, the install commands are on GitHub.</p>
+      <p class="note muted">The skills are free, with open source code under the MIT licence. They work on every Claude plan with code execution turned on. On a Team or Enterprise plan, an admin may have to allow skills or plugins first. For Claude Code, the install commands are on GitHub.</p>
     </div>
   </div>
 </section>
