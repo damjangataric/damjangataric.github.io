@@ -1,0 +1,147 @@
+/* Damjan Gataric's page, in the colours and fonts of the Sando Works brand v1.2.0 (dark theme).
+   No Sando Works logo or ridge background here: the page is under Damjan's name. */
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:swap}
+
+:root{
+  color-scheme:dark;
+  --background:#131313; --surface:#262522; --border:#4B453B;
+  --text:#F6EFDD; --muted:#8FA1B3; --accent:#D9A93C; --on-accent:#131313; --mark:#C4442B;
+  --heading:Outfit,"Century Gothic","Avenir Next",Arial,sans-serif;
+  --body:"Source Sans 3",Calibri,"Segoe UI",Arial,sans-serif;
+  --gutter:24px;
+}
+.light{
+  --background:#F6EFDD; --border:#CDC2A8;
+  --text:#131313; --muted:#55677A; --accent:#B33C25;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--text);font:400 17px/1.5 var(--body)}
+.light{background:var(--background);color:var(--text)}
+.wrap{max-width:1248px;margin:0 auto;padding:0 var(--gutter)}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{font-family:var(--heading);font-weight:400;text-wrap:balance}
+h1{font-size:52px;line-height:1.1}
+h2{font-size:42px;line-height:1.15}
+h3{font-size:33px;line-height:1.2}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+p,li,dd{text-wrap:pretty}
+.lead{max-width:640px;margin-top:16px;font-size:20px}
+.muted{color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
+.links a{padding:8px 0}
+.shot{border-radius:8px;overflow:hidden;background:#F7FAFC}
+.shot img{width:100%}
+a.shot{display:block}
+
+/* First screen */
+.top{overflow:hidden;border-bottom:1px solid var(--border)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;padding-bottom:24px}
+.bar .name{color:var(--accent);font:500 24px/1.3 var(--heading);text-decoration:none;padding:8px 0}
+.bar nav{display:flex;gap:32px}
+.bar nav a{color:var(--text);text-decoration:none;padding:12px 0}
+.bar nav a:hover{text-decoration:underline}
+.hero{padding-top:32px;padding-bottom:48px}
+.hero h1{color:var(--accent);font-size:clamp(56px,12.6vw,158px);line-height:1;letter-spacing:-.03em;margin-left:-.05em;white-space:nowrap}
+.intro{display:grid;grid-template-columns:5fr 6fr;gap:48px;margin:40px 0 48px}
+.tagline{font:400 42px/1.15 var(--heading);text-wrap:balance}
+.intro .lead{margin-top:4px}
+.buttons{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.button{display:inline-block;padding:12px 24px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);text-decoration:none;font-weight:600}
+.button.main{background:var(--accent);color:var(--on-accent)}
+.button:hover{background:var(--text);border-color:var(--text);color:var(--background)}
+.byline{margin-top:24px}
+
+/* The pack: five cells in one case, with the contact on the end */
+.pack{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;list-style:none;padding:8px;margin-right:16px;border:2px solid var(--accent);border-radius:8px}
+.pack::after{content:"";position:absolute;left:100%;top:50%;width:12px;height:72px;margin:-36px 0 0 2px;background:var(--accent);border-radius:0 4px 4px 0}
+.pack a{display:flex;flex-direction:column;height:200px;padding:16px;border-radius:4px;background:var(--accent);color:var(--on-accent);text-decoration:none;transition:background-color .16s}
+.pack li:last-child a,.pack a:hover{background:var(--text)}
+.pack li:last-child a:hover{background:var(--accent)}
+.pack b{font:400 42px/1.1 var(--heading)}
+.pack span{margin-top:8px;line-height:1.35}
+.pack i{margin-top:auto;font-style:normal;font-size:15px}
+/* The same pack, small, to show which skill a section is about */
+.cells{display:flex;gap:3px;width:76px;margin-bottom:20px;padding:3px;border:1px solid var(--accent);border-radius:4px;position:relative}
+.cells::after{content:"";position:absolute;left:100%;top:50%;width:3px;height:10px;margin:-5px 0 0 1px;background:var(--accent)}
+.cells i{flex:1;height:18px;border-radius:1px;background:var(--border)}
+.cells .on{background:var(--accent)}
+
+/* Four questions */
+.questions{padding-top:96px;padding-bottom:48px}
+.question{display:grid;grid-template-columns:4fr 7fr;gap:64px;align-items:center;padding-top:64px;padding-bottom:64px}
+.question+.question{border-top:1px solid var(--border)}
+.answer{margin:16px 0;color:var(--accent);font:500 27px/1.3 var(--heading)}
+
+/* What every page has */
+.proof{padding:96px 0;background:var(--surface)}
+.ladder figcaption{font:500 22px/1.3 var(--heading);margin-bottom:16px}
+.ladder ol{list-style:none;display:grid;gap:8px}
+.ladder li{width:calc(40% + 12% * var(--n));padding:12px 16px;border-radius:4px;background:#55677A;line-height:1.35}
+.ladder li:nth-child(1){background:#4B453B}
+.ladder li:nth-child(2){background:#675F50}
+.ladder li:nth-child(4){background:var(--text);color:var(--on-accent)}
+.ladder li:nth-child(5){background:var(--accent);color:var(--on-accent)}
+.ladder b{display:block;font:500 20px/1.3 var(--heading)}
+.proof .wrap{display:grid;grid-template-columns:6fr 5fr;gap:64px;align-items:center}
+.proof dl{margin-top:32px}
+.proof dt{font:500 22px/1.3 var(--heading)}
+.proof dd{margin:4px 0 24px}
+.proof dd:last-child{margin-bottom:0}
+
+.own{padding:96px 0}
+.own .question{padding-top:0;padding-bottom:0}
+.own h2{margin-bottom:16px}
+
+/* Get the skills */
+.get{padding:0 0 96px}
+.get .wrap{display:grid;grid-template-columns:4fr 7fr;gap:64px}
+.steps{margin-top:32px;padding-left:24px}
+.steps li{margin-bottom:16px;padding-left:8px}
+.steps li::marker{color:var(--accent);font-family:var(--heading)}
+.skills{list-style:none}
+.skills li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:center;padding:16px 0;border-top:1px solid var(--border)}
+.skills li:last-child{border-bottom:1px solid var(--border)}
+.skills b{display:block;font:500 20px/1.3 var(--heading)}
+.skills span{display:flex;gap:24px}
+.skills span a{padding:8px 0}
+.get .note{margin-top:24px}
+
+/* Who made it */
+.maker{padding:96px 0}
+.maker .wrap{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+.maker .button{--accent:#131313;--on-accent:#F6EFDD}
+.maker .button:hover{background:#D9A93C;border-color:#131313;color:#131313}
+.end{padding-top:48px;padding-bottom:48px;font-size:14px;color:var(--muted)}
+
+@media(max-width:900px){
+  h1{font-size:42px} h2{font-size:33px} h3{font-size:27px}
+  .intro,.question,.proof .wrap,.get .wrap,.maker .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+  .hero{padding-top:16px}
+  .intro{gap:16px;margin:24px 0 40px}
+  .tagline{font-size:27px}
+  .pack{grid-template-columns:minmax(0,1fr);gap:6px;margin:0 0 0;padding:6px}
+  .pack::after{left:50%;top:auto;bottom:100%;width:72px;height:12px;margin:0 0 2px -36px;border-radius:4px 4px 0 0}
+  .pack a{display:grid;grid-template-columns:96px minmax(0,1fr);height:auto;padding:12px 16px;align-items:center}
+  .pack b{font-size:27px;grid-row:span 2}
+  .pack span{margin:0}
+  .pack i{margin:0;font-size:14px}
+  .questions{padding-top:64px;padding-bottom:16px}
+  .question{padding-top:48px;padding-bottom:48px}
+  .proof,.own,.maker{padding:64px 0}
+  .get{padding:0 0 64px}
+  .proof figure{order:2}
+  .answer{font-size:22px;margin:8px 0}
+}
+@media(max-width:600px){
+  .hero h1{white-space:normal;font-size:17vw;line-height:.95}
+  .bar nav a:not(:last-child){display:none}
+  .ladder li{width:calc(50% + 10% * var(--n))}
+  .skills li{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
