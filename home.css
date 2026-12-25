@@ -1,6 +1,5 @@
 /* The main page. It uses the pack page's style.css and adds only what is different here. */
 .opening{background:var(--background)}
-.opening .bar .mono{color:var(--text);font:500 24px/1.3 var(--heading)}
 
 .first{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:center;padding-top:8px;padding-bottom:64px}
 .first img{justify-self:end;width:100%;max-width:480px}

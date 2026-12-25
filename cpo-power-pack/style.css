@@ -1,7 +1,7 @@
 /* Damjan Gataric's page, in the colours and fonts of the Sando Works brand v1.2.0, in a light and a dark theme.
    Light is the default. theme.js sets data-theme="dark" when the visitor's system or the visitor asks for it.
    A .light section stays light in both.
-   No Sando Works logo or ridge background here: the page is under Damjan's name. */
+   The page is under Damjan's name. From Sando Works it shows only the brandmark in the bar, no ridge background. */
 @font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:swap}
 
@@ -20,6 +20,7 @@
   --hover:#D9A93C; --on-hover:#131313; --hover-line:#131313;
   --answer:#131313; --answer-fill:#D9A93C;
   --case:#131313; --case-line:#131313;
+  --mark:#131313;
   --step-1:#E9DFC8; --step-2:#CDC2A8; --step-3:#55677A; --step-4:#131313;
   --on-step-1:#131313; --on-step-2:#131313; --on-step-3:#F6EFDD; --on-step-4:#F6EFDD;
 }
@@ -31,6 +32,7 @@
   --hover:#F6EFDD; --on-hover:#131313; --hover-line:#F6EFDD;
   --answer:#D9A93C; --answer-fill:transparent;
   --case:transparent; --case-line:#D9A93C;
+  --mark:#D9A93C;
   --step-1:#4B453B; --step-2:#675F50; --step-3:#55677A; --step-4:#F6EFDD;
   --on-step-1:#F6EFDD; --on-step-2:#F6EFDD; --on-step-3:#F6EFDD; --on-step-4:#131313;
 }
@@ -58,6 +60,9 @@ a.shot{display:block}
 
 /* First screen */
 .stick{position:sticky;top:0;z-index:2;background:var(--background)}
+.brand{display:flex;align-items:center;gap:12px}
+/* The Sando Works brandmark, small version: ink on light, gold on dark. Never gold on cream. */
+.mark{flex:none;height:30px;fill:var(--mark)}
 .names{display:grid}
 .names a{grid-area:1/1;transition:opacity .16s,visibility .16s}
 .stick:not(.scrolled) .names a+a,.stick.scrolled .names a:first-child{opacity:0;visibility:hidden}
@@ -150,7 +155,10 @@ a.shot{display:block}
 /* Who made it */
 .maker{padding:96px 0}
 .maker .wrap{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
-.end{padding-top:48px;padding-bottom:48px;font-size:14px;color:var(--muted)}
+/* Always dark, in both themes, because the gold logo must never stand on cream. */
+.end{background:var(--background);font-size:14px;color:var(--muted)}
+.end .wrap{display:flex;align-items:center;gap:32px;padding-top:40px;padding-bottom:40px}
+.end img{flex:none;width:56px;height:auto}
 
 /* Room at the sides, on both pages: 24px on phones, 48px on tablets and in small windows, 72 to 144px above. */
 @media(min-width:601px){
@@ -159,7 +167,7 @@ a.shot{display:block}
 }
 @media(min-width:1025px){:root{--gutter:clamp(72px,calc(17.3vw - 105px),144px)}}
 @media(min-width:901px) and (max-width:1199px){.question .buttons,.get .buttons{gap:8px} .question .button,.get .button{padding-left:16px;padding-right:16px}}
-@media(max-width:800px){.stick nav a{white-space:nowrap} .stick nav a:not(:last-child){display:none}}
+@media(max-width:860px){.stick nav a{white-space:nowrap} .stick nav a:not(:last-child){display:none}}
 @media(max-width:900px){
   h1{font-size:42px} h2{font-size:33px} h3{font-size:27px}
   .intro,.question,.proof .wrap,.get .wrap,.maker .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -184,7 +192,8 @@ a.shot{display:block}
   .hero h1{white-space:normal;font-size:17vw;line-height:.95}
   .bar nav a:not(:last-child){display:none}
   html{scroll-padding-top:66px}
-  .bar{gap:16px} .bar .name{font-size:20px} .bar .name,.bar nav a{white-space:nowrap}
+  .end .wrap{flex-direction:column;align-items:flex-start;gap:24px;padding-top:40px;padding-bottom:40px}
+  .bar{gap:16px} .brand{gap:8px} .mark{height:26px} .bar .name{font-size:20px} .bar .name,.bar nav a{white-space:nowrap}
   .stick nav a{padding:8px 0}
   .ladder li{width:calc(50% + 10% * var(--n))}
   .skills li{grid-template-columns:1fr}
