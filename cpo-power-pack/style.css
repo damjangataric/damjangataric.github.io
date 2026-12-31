@@ -108,6 +108,7 @@ a.shot{display:block}
 
 /* Four questions */
 .questions{padding-top:96px;padding-bottom:48px}
+.question p+p{margin-top:12px}
 .question .buttons{margin-top:24px}
 .question{display:grid;grid-template-columns:4fr 7fr;gap:64px;align-items:center;padding-top:64px;padding-bottom:64px}
 .question+.question{border-top:1px solid var(--border)}
